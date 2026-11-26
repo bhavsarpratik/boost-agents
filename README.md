@@ -1,3 +1,5 @@
+![A golden signal doubles back through glass between two graphite modules, illustrating Boost’s review pass.](docs/assets/cover.webp)
+
 # boost-agents
 
 Tested, model-specific boosts for coding agents. Install one plugin and it
@@ -39,9 +41,6 @@ before replying. Other models and plain questions are left alone.
 
 Codex asks you to approve the hook again after every update. Until you do,
 the skill works and the review is off.
-
-Coming from the older `owner-mode` zip? See
-[upgrading](boost/README.md#upgrading-from-owner-mode).
 
 ## Learn more
 

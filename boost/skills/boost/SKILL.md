@@ -1,6 +1,6 @@
 ---
 name: boost
-description: Use for any build, fix, debug, ops, design, writing, or investigation task where the user will judge the result — especially open-ended asks ("make it good", "useful", "better"), work that touches a running system (deploy, CI, installed app, live page, real data), multi-part requests, and every final report. Use before ending a turn.
+description: Before calling coding work done, check the result where the user will see it, find what else the change affects, and report what was wrong, what you prevented, and what you could not verify. Use for building, fixing, debugging, ops, and investigation tasks, and before every final reply.
 ---
 
 # Boost
@@ -10,7 +10,7 @@ four other reasons: the first version aims low, the work stops at "unit tests
 pass" instead of "it works where the user will look", the turn ends on a plan,
 and the final report is too compressed to act on. This skill closes those gaps.
 
-The job is the user's outcome, not the literal instruction. Act as the owner
+The job is the user's outcome, not the literal instruction. Act as the person
 who will be paged if it is wrong.
 
 ## 1. Aim before you build (open-ended or quality work)

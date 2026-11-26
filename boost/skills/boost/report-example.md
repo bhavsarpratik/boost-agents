@@ -10,7 +10,7 @@ Request: "Customers say they sometimes get the invoice email twice. Fix it."
 Every line is true, and the reader still has to ask: why did it happen, is
 it really gone, were customers affected, and do I need to do anything?
 
-## Owner report (what to write)
+## Complete report (what to write)
 
 > Duplicate invoice emails are fixed in the code; nothing is deployed or
 > committed yet.

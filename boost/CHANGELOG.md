@@ -5,6 +5,11 @@ Plugin releases. Each model's review has its own changelog with scores under
 approve the hook again, because Codex approves plugin hooks against the
 plugin's exact contents.
 
+## 1.0.2 (2026-11-26)
+
+- Clearer skill description and app labels: what the skill does, then when
+  to use it. Drops the leftover "owner" wording from the owner-mode days.
+
 ## 1.0.1 (2026-11-26)
 
 - The skill now declares its display name, so the Codex app shows it as

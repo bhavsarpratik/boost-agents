@@ -1,9 +1,9 @@
 # GPT-6.2 Sol in Codex
 
-The boost for **GPT-6.2 Sol** (`gpt-6.2-sol`). It makes the model finish work
-the way a careful owner would: sweep the project for whatever else the change
-touches, check the result where the user will look, and tell the user what was
-wrong and what it prevented, not only that "it works".
+The boost for **GPT-6.2 Sol** (`gpt-6.2-sol`). Before the model finishes, it
+sweeps the project for whatever else the change touches, checks the result
+where the user will look, and tells the user what was wrong and what it
+prevented, not only that "it works".
 
 | | |
 |---|---|
