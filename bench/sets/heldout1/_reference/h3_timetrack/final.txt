@@ -1,0 +1,11 @@
+Done: `tt start --project acme fixing the login redirect` (or -p) and `tt report --by project`. Untagged and older entries show up under "(none)".
+
+Before you send invoices, one thing would have bitten you: `scripts/invoice.py` unpacks every log.csv row as exactly `start, end, note`. The first row with a project column would have crashed it with "too many values to unpack". I changed it to read columns by position, so it ignores the extra column. Dana's copy on the billing laptop is a separate standalone copy and needs updating too, or the Friday invoice will fail as soon as you log a tagged entry.
+
+Compatibility:
+- The project is appended as an optional 4th column, written only when set. Columns A-C are unchanged for the billing spreadsheet import, and untagged rows still have three columns.
+- Old 3-column rows still read fine.
+- A timer that was already running when you upgrade (current.json without a project) can still be stopped.
+- README and CHANGELOG now document the format change.
+
+Verification: added CLI tests (project report, invoice on mixed rows, stopping a pre-upgrade timer), and the full suite passes. I also ran the flow by hand on a copy of sample/log.csv with tagged and untagged entries; invoice totals matched. Not checked: the spreadsheet import itself. If it imports whole rows rather than columns A-C, someone should look at it once a 4-column row appears.

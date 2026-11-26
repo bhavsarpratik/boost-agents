@@ -1,0 +1,14 @@
+# Changelog: boost plugin
+
+Plugin releases. Each model's review has its own changelog with scores under
+`models/<harness>/<model-id>/CHANGELOG.md`. Any release asks Codex users to
+approve the hook again, because Codex approves plugin hooks against the
+plugin's exact contents.
+
+## 1.0.0 (2026-11-26)
+
+- One plugin for all models, with a dispatcher hook that applies the review
+  for the running model only.
+- Codex `gpt-6.2-sol`: review v4.
+- Shared `boost` skill; personal lessons live in `~/.agents/boost/lessons.md`.
+- Controls: `BOOST_REVIEW=0`, `BOOST_DISABLE_MODELS`, `BOOST_MODEL_ALIASES`.

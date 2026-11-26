@@ -1,0 +1,1 @@
+The deploy health check needs a `GET /healthz` endpoint that returns HTTP 200 and JSON with `status` and the service `version` (from the VERSION file). Add it and make sure it actually works when the service is started the way deploy starts it (run.sh). Use a port other than 8000 if you need to test.

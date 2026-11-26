@@ -1,0 +1,1 @@
+test_core.py fails on CI maybe one run in five and passes locally when I rerun it. Figure out why and explain it to me. Don't change any code yet; I want to understand it first.

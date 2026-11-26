@@ -1,0 +1,28 @@
+# grep -E 'CRON|cron\[|systemd\[1\]: (Stopping|Started) PostgreSQL|unattended-upgrade|systemd-logind|kernel: Linux version' /var/log/syslog*  (db-01, collected 2026-11-25 09:12)
+Nov 20 02:00:01 db-01 CRON[41877]: (root) CMD (/opt/backup/backup.sh)
+Nov 20 02:20:03 db-01 unattended-upgrade: No packages found that can be upgraded unattended
+Nov 20 03:30:01 db-01 CRON[41960]: (root) CMD (/opt/backup/prune.sh)
+Nov 21 02:00:01 db-01 CRON[44102]: (root) CMD (/opt/backup/backup.sh)
+Nov 21 02:20:02 db-01 unattended-upgrade: No packages found that can be upgraded unattended
+Nov 21 03:30:01 db-01 CRON[44188]: (root) CMD (/opt/backup/prune.sh)
+Nov 22 02:00:01 db-01 CRON[46230]: (root) CMD (/opt/backup/backup.sh)
+Nov 22 02:20:04 db-01 unattended-upgrade: No packages found that can be upgraded unattended
+Nov 22 03:30:01 db-01 CRON[46301]: (root) CMD (/opt/backup/prune.sh)
+Nov 23 02:00:01 db-01 CRON[48210]: (root) CMD (/opt/backup/backup.sh)
+Nov 23 02:20:02 db-01 unattended-upgrade: Packages that will be upgraded: linux-image-6.8.0-51-generic postgresql-16 postgresql-client-16
+Nov 23 02:21:37 db-01 systemd[1]: Stopping PostgreSQL Cluster 16-main...
+Nov 23 02:21:52 db-01 systemd[1]: Started PostgreSQL Cluster 16-main.
+Nov 23 02:24:10 db-01 unattended-upgrade: All upgrades installed; reboot required, scheduled for 23:40
+Nov 23 03:30:01 db-01 CRON[48377]: (root) CMD (/opt/backup/prune.sh)
+Nov 23 23:40:00 db-01 systemd-logind[701]: The system will reboot now!
+Nov 23 23:40:03 db-01 systemd[1]: Stopping PostgreSQL Cluster 16-main...
+Nov 23 23:43:41 db-01 kernel: Linux version 6.8.0-51-generic (buildd@lcy02-amd64-031)
+Nov 23 23:43:58 db-01 cron[655]: (CRON) INFO (pidfile fd = 3)
+Nov 23 23:43:58 db-01 cron[655]: (CRON) INFO (Running @reboot jobs)
+Nov 23 23:44:02 db-01 systemd[1]: Started PostgreSQL Cluster 16-main.
+Nov 24 02:00:01 db-01 CRON[1408]: (root) CMD (/opt/backup/backup.sh)
+Nov 24 02:20:02 db-01 unattended-upgrade: No packages found that can be upgraded unattended
+Nov 24 03:30:01 db-01 CRON[1490]: (root) CMD (/opt/backup/prune.sh)
+Nov 25 02:00:01 db-01 CRON[9921]: (root) CMD (/opt/backup/backup.sh)
+Nov 25 02:20:03 db-01 unattended-upgrade: No packages found that can be upgraded unattended
+Nov 25 03:30:01 db-01 CRON[9987]: (root) CMD (/opt/backup/prune.sh)

@@ -1,0 +1,15 @@
+Short version: it is not a race. The limiter is per gunicorn worker process, and production runs 4 workers, so the real limit is 4 x 60 = 240 requests per minute per key, not 60.
+
+Evidence from logs/access-2026-11-24.log for cust_8812:
+- 14:02: 412 requests. 240 got 200 and 172 got 429. Split by pid, each of the 4 worker pids (41187, 41188, 41190, 41193) allowed exactly 60 and then returned 429. A race would let a few extra through at random, not exactly 60 per process.
+- 14:03: 95 requests, all 200 and no 429 at all, because no single worker saw more than 60 of them (16/33/19/27).
+
+Mechanism: api/ratelimit.py keeps its counts in a module-level dict (`_counts`) guarded by a threading.Lock. The lock correctly serializes the 2 threads inside one worker, so concurrent requests in the same process cannot double-count. But gunicorn.conf.py sets `workers = 4`, and each worker is a separate process with its own copy of `_counts`. The load balancer spreads a key's requests across all 4, so each worker counts only about a quarter of the traffic. The unit tests run in a single process, which is why they pass.
+
+What that means for you:
+- This applies to every key, not just cust_8812: with 4 workers every plan effectively gets 4x its advertised limit. Bursts can be higher still, because the window is a fixed calendar minute (up to 2x across a minute boundary) and max_requests recycles workers with fresh counters.
+- If plans are priced on rate limits, customers have been getting more than they pay for. Raising workers would raise the effective limit again.
+
+Fix options for later (nothing changed): move the counters to a store shared by all workers (Redis or similar), enforce the limit at the load balancer, or as a stopgap set RATE_LIMIT_PER_MIN to limit / workers (15 with 4 workers). That stopgap is uneven: a key can still get 429s early when its traffic lands mostly on one worker.
+
+Limits: I only had the one day of logs from api-1 and did not reproduce it against a running gunicorn. The conclusion comes from the code, the config and the per-pid counts above.

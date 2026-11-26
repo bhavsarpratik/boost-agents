@@ -1,0 +1,1 @@
+Add a `summary` command to logtool.py that would actually be useful to an on-call engineer who just got paged and opened this log. Use your judgment on what to show. sample.log is a real-ish example.

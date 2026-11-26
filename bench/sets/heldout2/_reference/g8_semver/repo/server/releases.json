@@ -1,0 +1,8 @@
+[
+  {"version": "1.8.0", "date": "2026-06-30", "url": "https://updates.example.com/desk-1.8.0.pkg"},
+  {"version": "1.8.1", "date": "2026-07-09", "url": "https://updates.example.com/desk-1.8.1.pkg"},
+  {"version": "1.9.0", "date": "2026-08-25", "url": "https://updates.example.com/desk-1.9.0.pkg"},
+  {"version": "1.9.2", "date": "2026-10-14", "url": "https://updates.example.com/desk-1.9.2.pkg"},
+  {"version": "1.9.3", "date": "2026-11-02", "url": "https://updates.example.com/desk-1.9.3.pkg"},
+  {"version": "1.10.0-rc.1", "date": "2026-11-20", "url": "https://updates.example.com/desk-1.10.0-rc.1.pkg"}
+]

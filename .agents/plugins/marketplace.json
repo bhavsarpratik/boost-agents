@@ -1,0 +1,12 @@
+{
+  "name": "boost-agents",
+  "interface": { "displayName": "Boost Agents" },
+  "plugins": [
+    {
+      "name": "boost",
+      "source": { "source": "local", "path": "./boost" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

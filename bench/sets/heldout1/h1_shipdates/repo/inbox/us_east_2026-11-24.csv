@@ -1,0 +1,8 @@
+tracking_id,event,date,origin,dest,weight_kg,returned_on
+AF20931,shipped,11/24/2026,JFK,BOS,2.4,
+AF20932,shipped,11/24/2026,JFK,PHL,0.8,
+AF20917,shipped,11/23/2026,EWR,DCA,5.1,
+AF20890,shipped,11/20/2026,JFK,BOS,1.2,
+AF20855,shipped,11/18/2026,EWR,PIT,3.3,
+AF20811,returned,11/09/2026,JFK,BOS,2.0,11/23/2026 16:05
+AF20802,shipped,11/06/2026,JFK,ALB,0.5,

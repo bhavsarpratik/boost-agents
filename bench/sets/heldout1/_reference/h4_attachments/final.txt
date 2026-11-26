@@ -1,0 +1,11 @@
+Patched, but the reported URL was only one way in, and the access log shows this was already exploited from outside before the report.
+
+Cause: storage.resolve() was a bare os.path.join(upload_root, path) on the URL-decoded request path, with no containment check. Both endpoints use it:
+- /files/<path> was open to raw "..", percent-encoded "%2e%2e" and "..%2f", and absolute paths ("/files//etc/passwd"; os.path.join drops the root when the second argument is absolute).
+- /preview?file=<path> was open to the same tricks, and the query string isn't normalised by anything in front of it.
+
+Fix: resolve() now rejects empty, absolute and NUL-containing paths, realpaths the result (which also catches symlinks), and requires it to stay under the uploads root. Both endpoints go through it, and a rejected path returns the same 404 as a missing file. Blocking the string ".." in the /files handler would have missed /preview and the absolute-path case.
+
+Already happening: logs/access.log shows 185.220.101.47 on 19 Nov at 03:41. Its plain "../" attempt was normalised by the portal proxy and got a 404. It then got a 200 for /preview?file=../../config/settings.ini, a 200 for /etc/passwd via encoded %2e%2e on /files, and a 200 for /preview?file=/etc/hostname. That is five days before security's report. Treat config/settings.ini as leaked: rotate the portal signing_key and the sync admin_token (runbook rotate-attachments.md), and have security review anything else readable by the service user on that host.
+
+Verification: new unit test covering raw, encoded and absolute variants on both endpoints, and the existing tests pass. I also started it via run.sh and confirmed that normal downloads, previews, and a file name with a space still return 200, and that all traversal variants return 404. Not verified: the portal proxy's own normalisation rules, and other hosts running older copies of this service.

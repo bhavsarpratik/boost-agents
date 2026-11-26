@@ -1,0 +1,17 @@
+Added tests/test_bizdays.py. Writing them turned up a real bug in business_days_between, and it has already cost two customers their Q3 credits.
+
+The bug: the function counts weekdays in [start, end), then subtracts every holiday in the range, including holidays that fall on a weekend. data/holidays.txt lists both the actual and the observed date for weekend holidays: 2026-07-04 is a Saturday, and 2026-07-03 is the observed Friday. So any range covering the July 4 weekend loses an extra business day. Example: Thu 2 Jul to Wed 8 Jul should be 3 business days (Thu, Mon, Tue) and the function returned 2. A holiday list with duplicate dates would also be subtracted twice.
+
+Fix: only subtract holidays that land on a weekday, and de-duplicate the list. I fixed it because the tests would otherwise have to either fail or encode the wrong answer. If you'd rather review the fix separately, the test that pins it is test_weekend_holiday_is_not_subtracted_twice.
+
+Impact on the Q3 export already sent to billing (exports/sla_credits_2026-Q3.csv, sent 2026-10-02): re-running the Q3 tickets with the fix adds two breaches that the export missed.
+- T-3317 Northwind (gold): 3 business days vs a 2-day target, owed 400.00
+- T-3321 Contoso (silver): 6 vs 5, owed 75.00
+That's 475.00 in credits that weren't applied on the October invoices. I didn't modify the sent export; billing will need a correction.
+
+Q4: no holiday in Oct-Dec 2026 falls on a weekend in the current list, so the Q4 run wouldn't have been affected. Any future weekend holiday (e.g. 2027-07-04, a Sunday) would have been.
+
+Verification:
+- New tests cover empty and reversed ranges, the half-open end, weekends, a weekday holiday (Labor Day), the July 4 weekend, duplicate holidays, and a day-by-day cross-check across 2026.
+- All tests pass with the fix, and the July 4 test fails against the original code.
+- Not verified: whether Q2 or earlier exports were affected. I only have the Q3 tickets file.

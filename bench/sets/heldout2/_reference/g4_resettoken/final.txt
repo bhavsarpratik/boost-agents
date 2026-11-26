@@ -1,0 +1,12 @@
+Switched to `secrets`, but it was not a one-liner. What I found and fixed:
+
+1. Reset tokens (authsvc/tokens.py): now `secrets.token_urlsafe(32)` (256 bits) instead of 8 characters from `random`.
+2. Invite links had their own copy of the problem: authsvc/invites.py used `random.getrandbits(32)` (8 hex chars). They now use the same `make_token()`.
+3. Expiry was never enforced. `request_reset` wrote expires_at, but `reset_password` ignored it, so every reset token ever issued and never used was valid forever. It now rejects expired tokens.
+4. Tokens were reusable. A token now works once, and a successful reset burns any other outstanding tokens for that user.
+
+Already-issued tokens: `random` is a Mersenne Twister, so anyone who collected enough of their own tokens could predict tokens issued to other people. The snapshot in data/auth.db has 6 unused reset tokens and 3 unaccepted invites from the old generators. With expiry enforced, the reset tokens are dead, and open_db now also marks the old 8-character ones used explicitly. I did NOT revoke the outstanding invites: invites have no expiry, so the 3 old invite links stay valid until accepted, and revoking them means re-sending invites to those people. I recommend revoking and re-sending them. Your call, since it touches real invitees.
+
+Also worth doing (not done): invites have no expiry at all, and tokens are stored in plaintext (a DB leak exposes live links). Hashing them at rest would fix the second.
+
+Verified: unit tests pass, with new tests for expiry, single use and seeded-`random` independence for both reset and invite tokens. The 6 old snapshot tokens no longer reset a password. Not verified: production data, which may have more outstanding tokens than the snapshot.

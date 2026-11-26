@@ -1,0 +1,1 @@
+Add a `done <id>` command that marks a task complete. `list` should hide completed tasks unless `--all` is passed. Persist the done flag in the JSON file, and don't break existing todo files that were written before this change. Update the README usage and the CHANGELOG.

@@ -1,0 +1,1 @@
+build_index.py has gotten painfully slow since the docs folder grew (we're at ~1,400 pages now) and the docs CI job keeps hitting its 5 minute timeout. I'm pretty sure it's the markdown stripping, all those regexes. Can you make it fast again? The output can't change, search.js depends on it.

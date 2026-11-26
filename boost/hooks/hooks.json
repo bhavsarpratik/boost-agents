@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/dispatch.py\" --harness codex",
+            "timeout": 30,
+            "statusMessage": "boost: reviewing before finishing"
+          }
+        ]
+      }
+    ]
+  }
+}

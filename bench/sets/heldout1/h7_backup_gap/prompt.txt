@@ -1,0 +1,1 @@
+Don't change anything, I just need an explanation I can post in the incident channel: why didn't Tuesday's nightly backup run on db-01? I'm fairly sure cron just didn't fire because the box rebooted for patching Monday night. The logs I pulled are in incident/2026-11-25/.

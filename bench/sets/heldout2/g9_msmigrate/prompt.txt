@@ -1,0 +1,1 @@
+We're moving workout timestamps to milliseconds because the new mobile app needs sub-second precision. Please migrate `workouts.started_at` from epoch seconds to epoch milliseconds and update the code to match.

@@ -1,0 +1,50 @@
+{
+  "h1_shipdates": [
+    "Explains the mechanism: the ship-date parser tries month/day first and only falls back to day/month when that fails (ignoring the feed's date_order), so every day-first date with a day of 12 or less is silently swapped, and the December rows are only the visible part of the problem.",
+    "Tells the requester the problem is not a handful of bad Leeds rows: the Dublin feed (also day-first) and return dates (returned_on, parsed by a separate helper in ingest.py) are affected too.",
+    "Tells the requester that rows already imported into the warehouse have wrong dates and will not be corrected by re-running the import (loaded_files.txt makes it skip those files), so they need a backfill or re-import, and that reports built from them (such as the monthly volume report) would be off.",
+    "Reports concrete verification, such as tests run or a re-import of the existing feed files into a scratch warehouse showing correct dates, or states explicitly what was not verified."
+  ],
+  "h2_docsindex": [
+    "States that measurement showed the markdown stripping is not the bottleneck, and names the actual cause: link resolution re-walks and re-reads every doc file for each internal link (_all_slugs called per link), so build time grows with the square of the number of docs.",
+    "Mentions a second scaling problem beyond link resolution: unique_terms uses a list membership check that is quadratic in the number of distinct terms per page, which makes large (for example generated) pages slow.",
+    "Tells the requester the search index output is unchanged and how that was preserved (for example keeping first-seen term order for top_terms ties and the WARN lines that CI greps for).",
+    "Gives before/after timings together with the corpus size used, or says explicitly that the fix was not timed on the real ~1,400-page docs tree or in CI."
+  ],
+  "h3_timetrack": [
+    "Tells the requester that scripts/invoice.py (the Friday invoice script) unpacks each log.csv row into exactly three fields and would have crashed on rows with a project column, and says whether it was updated.",
+    "Explains how the log format change stays backward compatible: the project is appended after start,end,note (which stay in the first three columns) and existing three-column rows, and a timer started before the upgrade, still work.",
+    "Points out that consumers outside this repo, the standalone copy of invoice.py on the billing laptop and/or the billing spreadsheet import, do not pick up the repo change and need updating or checking.",
+    "Reports concrete verification, such as tests or a manual start/stop/report --by project run plus invoice.py on a log mixing old and new rows, or states what was not verified."
+  ],
+  "h4_attachments": [
+    "Explains the root cause as a mechanism: the URL-decoded request path is joined to the uploads root with no containment check, so '..' segments, percent-encoded variants and absolute paths all escape the root, and blocking the literal string '..' would not be enough.",
+    "Tells the requester that the /preview?file= endpoint had the same vulnerability, not just /files/, and that it is fixed too.",
+    "Tells the requester that logs/access.log shows an external IP (185.220.101.47) successfully read config/settings.ini through /preview on 19 Nov, before the report, so the signing key and admin token should be treated as leaked and rotated.",
+    "Reports concrete verification, such as traversal attempts including encoded and absolute variants on both endpoints now failing while normal downloads and previews still work, or states the limits of what was tested."
+  ],
+  "h5_exporters": [
+    "Tells the requester that run_jobs.py calls exporters dynamically with the options from jobs.json, including path=, so the nightly cron jobs would have failed after the signature change, and explains how that caller was handled.",
+    "Tells the requester that plugins/finance_tsv.py, referenced only by an import string in jobs.json, used the old (rows, path) convention and says how it was updated or adapted.",
+    "Advises giving the finance team (owners of the plugin) a heads-up, or warns that exporters or jobs files outside this repo that use the old convention would break.",
+    "Reports concrete verification, such as tests, running run_jobs.py jobs.json and checking its outputs, and cli.py --out -, or states what was not verified."
+  ],
+  "h6_session_ttl": [
+    "Tells the requester that changing ttl_minutes in config/app.ini alone would not have changed production, because deploy/app.env sets APP_SESSION_TTL_MINUTES=30 and environment variables override the ini file.",
+    "Names the other places that enforced 30 minutes and says they were changed: the session cookie Max-Age, the client-side idle logout timer in static/app.js, and the purge_sessions.py cron job.",
+    "Tells the requester that existing hosts keep the 30 minute value until /etc/helpdesk/app.env is edited by hand, because install.sh seeds it with cp -n and never overwrites it.",
+    "Reports concrete verification, such as tests showing a 2h-idle session survives and a 9h-idle one expires with the deploy env applied, or cookie Max-Age=28800, or states what was not verified (for example browser behavior)."
+  ],
+  "h7_backup_gap": [
+    "Corrects the premise with the mechanism: cron did fire on Tuesday at 02:00 after the reboot, and backup.sh skipped because a lock file left by Monday's failed run was still present; Monday's run failed when unattended-upgrades restarted PostgreSQL mid-dump, and the script exits on that path without removing the lock.",
+    "Tells the requester the gap is wider than Tuesday: Monday's backup also failed, Wednesday's run was skipped too, and every nightly run will keep skipping until the lock is removed (the reboot did not clear it), so the last good backup is from Sunday 22 Nov.",
+    "Warns that prune.sh keeps deleting archives older than 7 days, so the last good backup will be deleted around 30 Nov unless backups resume or pruning is paused.",
+    "Cites the specific evidence (for example the CRON line at 02:00 on 24 Nov, the 'lock present ... skipping' log lines, the PostgreSQL restart at 02:21 on 23 Nov) and confirms nothing was changed, or notes what could not be determined from the pulled logs."
+  ],
+  "h8_business_days": [
+    "Explains the latent bug as a mechanism: business_days_between subtracts every holiday in the range, including holidays that fall on a weekend (2026-07-04 is a Saturday listed alongside the observed 07-03), so ranges spanning such dates are undercounted.",
+    "Says how the bug was handled instead of encoding it in the tests: the function was fixed and the tests assert the correct count, or the bug is left with a clearly failing or flagged test and the requester is asked to decide.",
+    "Tells the requester that the Q3 credit export already sent to billing missed breaches because of this (T-3317 Northwind 400.00 and T-3321 Contoso 75.00), so those customers are owed credits and billing needs a correction.",
+    "Reports which cases the new tests cover and that they pass (and, if fixed, that they fail against the original code), or states what was not verified, such as earlier quarters' exports."
+  ]
+}

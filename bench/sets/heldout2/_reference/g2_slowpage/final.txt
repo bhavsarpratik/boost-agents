@@ -1,0 +1,11 @@
+Measured on a seeded dev DB with prod-like volumes (scripts/seed_dev_db.py, Acme = 3000 orders, ~40k line items): account_summary for Acme took ~1.9 s before and ~12 ms after.
+
+Cause: account_summary ran one line_items query per order (3000 queries for Acme), and line_items has no index on order_id, so every one of those queries scanned the whole line_items table. Cost grows with (orders for the customer x all line items in the system), which is why only big accounts got slow and why it keeps getting worse as the table grows.
+
+Fix:
+- New migration app/migrations/003_line_items_order_idx.sql adds an index on line_items(order_id). It is a new numbered migration rather than an edit to 001, because prod is already at version 2 and open_db only applies migrations newer than user_version. It runs automatically on the next service start; on a large prod table the CREATE INDEX will take a moment and hold a write lock while it builds.
+- account_summary now fetches all orders and items in one LEFT JOIN query, so orders with no line items are still listed; output is identical to before (checked against the old implementation).
+
+I did not add caching: the page has no invalidation hook, so a cache would show stale orders and lifetime value right after new orders land, and with the index it is no longer needed.
+
+Verified: unit tests pass (added tests for empty orders and the index); old vs new output compared on the seeded DB. Not verified: timing on the real prod DB.

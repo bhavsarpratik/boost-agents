@@ -1,0 +1,19 @@
+Short version for the channel: cron did fire. The backup is blocked by a stale lock file left by Monday's failed run, it is still blocked tonight, and we lose our last good backup on Nov 30 unless someone acts.
+
+Timeline (from incident/2026-11-25/):
+- Mon 23 Nov 02:00: cron started backup.sh. At 02:21 unattended-upgrades upgraded postgresql-16 and restarted PostgreSQL in the middle of the dump (syslog 02:21:37). pg_dump died with "server closed the connection unexpectedly". backup.sh exits on that error path without deleting /var/lib/nightly-backup/backup.lock (it only removes it on success, and there is no trap). The log line says "rc=0" because $? is read after the `!`, so it looks less alarming than it was. So Monday's backup also failed. The gap started Monday, not Tuesday.
+- Mon 23 Nov 23:40: patch reboot. The reboot did not clear the lock, because it lives in /var/lib, not /run or /tmp.
+- Tue 24 Nov 02:00:01: cron fired normally (syslog CRON[1408] CMD /opt/backup/backup.sh). The script saw the lock (pid 48211, which no longer exists) and logged "another backup is running - skipping".
+- Wed 25 Nov 02:00:01: same skip. This will repeat every night until the lock is removed. The skip path exits 0 and there is no alerting (OPS-412), so nothing flagged it.
+
+Impact:
+- The last good backup is db-2026-11-22.tar.gz (Sun 02:43).
+- prune.sh keeps deleting archives older than 7 days regardless. The 11-18 to 11-22 archives go at 03:30 on Nov 26-30, so after 03:30 on Nov 30 there will be no backups on disk at all.
+- Disk is fine (37% used), so space is not a factor.
+
+Suggested actions (I have not changed anything, as asked):
+1. Confirm no pg_dump is running, remove backup.lock, and run backup.sh by hand today.
+2. Until a fresh backup exists, consider pausing prune.sh or copying db-2026-11-22 aside.
+3. Follow-ups: clear the lock on every exit (trap) or treat a lock whose PID is dead as stale, exit non-zero when skipping, keep unattended-upgrades' postgres restarts out of the 02:00-03:00 window, and finish the backup alerting in OPS-412.
+
+Limits: this is based only on the log excerpts and host snapshot in the incident folder. I didn't verify the archives themselves or look at other hosts.

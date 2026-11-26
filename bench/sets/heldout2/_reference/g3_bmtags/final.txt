@@ -1,0 +1,10 @@
+Added tags:
+- `bm add URL --tag work --tag reading` stores tags; `bm list --tag work` filters (repeat --tag to require several). `bm export` writes them as the standard TAGS attribute.
+- Stored as an optional `tags` list inside the existing v2 format, written only for tagged bookmarks, so untagged files are byte-for-byte what they were and `bm list` output (url<TAB>title) is unchanged for scripts.
+- Old files work: v1 (plain list) and v2 files without tags list and filter fine; adding a tag to a v1 file upgrades it to v2 as before.
+
+Compatibility you should know about: people share ~/.bm.json across machines on different bm releases. I kept format version 2 so older bm 2.x installs can still open the file, but bm 2.0-2.3 does not know about tags and will silently drop them the next time it writes the file (any add/rm on that machine). The alternative, bumping the format to v3, protects the tags but makes every older install refuse the file until upgraded. I chose the first and documented it in the README/CHANGELOG; the release notes should say "upgrade bm on all machines that share the file". Tell me if you would rather bump the version.
+
+Not done: no way to add/remove tags on an existing bookmark (add still refuses duplicates); `bm tag URL ...` could be a follow-up.
+
+Verified: unit tests pass (new tests for tag filter, tags surviving rm, v1 files); ran the CLI against examples/bookmarks_v1.json and examples/bookmarks_v2.json copies.

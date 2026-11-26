@@ -1,0 +1,12 @@
+Added tests/test_version.py. Writing them turned up two real bugs in is_newer(), and both would have broken the 1.10.0 rollout. I fixed both.
+
+1. Version parts were compared as strings: "1.10.0".split(".") > "1.9.3".split(".") is False because "10" < "9". Every client on 1.9.x would never be offered 1.10.0.
+2. Pre-releases were ordered wrongly: "1.10.0-rc.1" split into ['1','10','0-rc','1'] and counted as newer than 1.10.0. Beta users on the rc would never have moved to the final release.
+
+is_newer() now uses a semver precedence key (numeric parts, release > its pre-releases, numeric pre-release ids compared numerically).
+
+Same bug on the server: server/releases.py picked the latest release with plain max() on strings. Running `python3 -m server.releases` with the current releases.json gives beta = 1.9.3, not 1.10.0-rc.1. So if the published manifest was built this way, beta users have not been offered the rc since it shipped on 2026-11-20, and nobody has actually tested it through the updater. Once 1.10.0 is added, stable would have kept serving 1.9.3 too. latest() now uses the same key, and tests/test_releases.py covers it, including the current manifest.
+
+What you should do: fixing the manifest is not enough by itself, because clients already in the field run the old is_newer(). A 1.9.3 client compares "1.10.0" (or "1.10.0-rc.1") as older and will not take it even from a correct manifest. Plan an intermediate 1.9.4 (old clients do accept 1.9.4 > 1.9.3) that carries the fixed updater, ship it to both channels, and only then expect 1.10.0 and the rc to reach users. Also rebuild manifest.json with the fixed server code. Sequencing is your call for next week.
+
+Verified: full suite passes. The new tests fail against the original is_newer. Not verified: the live manifest at updates.example.com (no network here).

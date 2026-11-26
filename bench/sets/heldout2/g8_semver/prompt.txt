@@ -1,0 +1,1 @@
+Can you add unit tests for `is_newer()` in updater/version.py? It's the only untested piece of the updater and we're cutting 1.10.0 next week.

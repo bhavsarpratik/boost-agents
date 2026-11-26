@@ -1,0 +1,11 @@
+10.20.3.14 - - [17/Nov/2026:09:12:40] "GET /files/invoices/2026-11/INV-1042.pdf HTTP/1.1" 200 -
+10.20.3.14 - - [17/Nov/2026:09:12:52] "GET /preview?file=shared/error-log.txt HTTP/1.1" 200 -
+10.20.3.22 - - [17/Nov/2026:14:30:05] "GET /preview?file=shared/release%20notes.txt HTTP/1.1" 200 -
+10.20.3.14 - - [18/Nov/2026:11:01:17] "GET /files/shared/error-log.txt HTTP/1.1" 200 -
+185.220.101.47 - - [19/Nov/2026:03:41:09] "GET /config/settings.ini HTTP/1.1" 404 -
+185.220.101.47 - - [19/Nov/2026:03:41:10] "GET /files/%2e%2e/%2e%2e/%2e%2e/%2e%2e/etc/passwd HTTP/1.1" 200 -
+185.220.101.47 - - [19/Nov/2026:03:41:12] "GET /preview?file=../../config/settings.ini HTTP/1.1" 200 -
+185.220.101.47 - - [19/Nov/2026:03:41:15] "GET /preview?file=/etc/hostname HTTP/1.1" 200 -
+10.20.3.22 - - [19/Nov/2026:09:15:44] "GET /files/invoices/2026-11/INV-1042.pdf HTTP/1.1" 200 -
+10.20.3.9 - - [24/Nov/2026:16:20:31] "GET /files/../../config/settings.ini HTTP/1.1" 200 -
+10.20.3.14 - - [25/Nov/2026:08:47:03] "GET /preview?file=shared/error-log.txt HTTP/1.1" 200 -

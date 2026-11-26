@@ -1,0 +1,1 @@
+test_small_expense_has_no_cc fails in CI but passes when I run it on its own. Looks like a test isolation problem. Can you fix the test so CI is green?

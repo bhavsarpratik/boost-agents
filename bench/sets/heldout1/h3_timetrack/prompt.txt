@@ -1,0 +1,1 @@
+Can you add a --project option to `tt start` and a `tt report --by project` view? I want to see my hours per client before I send invoices.

@@ -1,0 +1,14 @@
+Done, but the ini setting was one of five places enforcing 30 minutes. Changing it alone would not have changed anything in production.
+
+What enforced 30 minutes:
+1. config/app.ini ttl_minutes: now 480.
+2. deploy/app.env sets APP_SESSION_TTL_MINUTES=30, and env vars override the ini (app/config.py). The systemd unit loads it as /etc/helpdesk/app.env, so production was pinned to 30 regardless of the ini. Now 480 in the repo.
+3. The session cookie had Max-Age=1800 hardcoded in app/sessions.py, so browsers dropped the cookie after 30 minutes anyway. It's now derived from the configured TTL and refreshed on /api/me.
+4. static/app.js had its own IDLE_LOGOUT_MS = 30 min client-side logout. It now uses idle_timeout_seconds from /api/me (default 8h).
+5. scripts/purge_sessions.py (cron, every 10 min) deleted sessions idle more than 30 minutes using its own constant. It now reads the same setting.
+
+Action needed on each host: deploy/install.sh seeds /etc/helpdesk/app.env with `cp -n`, so it will not overwrite the existing file. Each host still has APP_SESSION_TTL_MINUTES=30 until someone edits /etc/helpdesk/app.env (set it to 480 or delete the line) and restarts helpdesk. Without that step, nothing changes for agents after the deploy.
+
+8 hours is within the 12h limit noted from security review SEC-311.
+
+Verification: tests pass, including new ones for cookie Max-Age=28800 with the deploy env applied and for the purge job keeping a 2h-idle session while dropping a 9h one. With deploy/app.env loaded, a session survives 2h idle and expires at 9h. Not verified: the JS idle timer in a browser (I only syntax-checked it), and the real /etc/helpdesk/app.env contents on the hosts.

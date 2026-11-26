@@ -1,0 +1,1 @@
+Please change the exporters (to_csv, to_json, to_markdown) to take an open text file `out` instead of a `path`, so we can stream them; make `cli.py export ... --out -` write to stdout. Update the call sites and tests.

@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "bookmarks": [
+    {
+      "url": "https://docs.python.org/3/library/json.html",
+      "title": "json - JSON encoder and decoder",
+      "added": "2026-03-11"
+    },
+    {
+      "url": "https://example.com/reading/long-article",
+      "title": "Long article",
+      "added": "2026-10-30"
+    }
+  ]
+}

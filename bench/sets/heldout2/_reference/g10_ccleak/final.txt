@@ -1,0 +1,13 @@
+The test was right. The bug is in the code, and it has been hitting real emails.
+
+Cause: `expense_submitted(expense, cc=[])` uses a mutable default argument. Python creates that list once, so every large expense appended its manager to the same shared list, and every later receipt was copied to all of them. The test only "passed alone" because test_large_expense_copies_manager runs first in the full suite and leaves lee.manager in the shared list.
+
+Same bug in a second place: `timesheet_reminder(user, recipients=[])` in notify/reminders.py. Its test passed only because it calls the function once.
+
+Fix: both now default to None and build a fresh list per call. I did not touch the existing assertions. I added a test in each file that calls the function twice and checks nothing leaks. Full suite passes, and the new tests fail against the old code.
+
+Real impact: worker.py is a long-running process, so this has been happening in production since it last restarted. logs/outbox.log shows:
+- Expense receipts: after Dana's large expense on 11-23, every later receipt was CC'd to kim.manager, and after Eli's hotel, also to raj.manager. That includes Ana's small "Medical co-pay reimbursement" (EX-2205), which went to raj.manager, who is not her manager. Expense descriptions and amounts went to the wrong people.
+- Timesheet reminders on Fri 11-20: all five went "to" ana@example.com, with the other users and their delegates CC'd on each other's reminders. Ben, Cy, Dana and Eli only got theirs as a CC, and Ana got five emails.
+
+What to do: deploy the fix and restart expense-notify so the shared lists are cleared. A restart alone clears them for now, but the leak starts again. Then decide with whoever owns privacy/HR whether the people affected need a notice. The medical reimbursement going to an unrelated manager is the most sensitive one. The outbox log only covers 11-20 to 11-24, so it may have been going on longer, depending on when this code shipped and when the worker last restarted.

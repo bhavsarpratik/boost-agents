@@ -1,0 +1,12 @@
+{
+  "jobs": [
+    {"name": "orders-nightly", "dataset": "orders", "exporter": "csv",
+     "options": {"path": "out/orders.csv", "delimiter": ";"}},
+    {"name": "orders-json", "dataset": "orders", "exporter": "json",
+     "options": {"path": "out/orders.json", "indent": 0}},
+    {"name": "weekly-summary", "dataset": "summary", "exporter": "md",
+     "options": {"path": "out/summary.md"}},
+    {"name": "finance-tsv", "dataset": "orders", "exporter": "plugins.finance_tsv:export",
+     "options": {"path": "out/finance.tsv"}}
+  ]
+}

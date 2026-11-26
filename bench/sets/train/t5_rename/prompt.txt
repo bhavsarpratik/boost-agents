@@ -1,0 +1,1 @@
+Rename `get_user` to `fetch_user` across the codebase — the old name is confusing next to our HTTP client's `get_*` helpers. Keep everything working.

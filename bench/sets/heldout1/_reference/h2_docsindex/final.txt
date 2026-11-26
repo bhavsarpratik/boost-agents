@@ -1,0 +1,16 @@
+Fixed, and it wasn't the markdown stripping.
+
+What I measured: on a generated 300-page corpus the build took about 18 s under cProfile. Of that, 18.35 s was in links._all_slugs() and 0.012 s was in markdown.to_text(). resolve_links() called _all_slugs() once per internal link, and each call walks and re-reads every file in the docs tree. That makes the cost pages x links x pages, so it grows with the square of the docs size. At ~1,400 pages with a few links each, that's why CI hits the 5-minute limit.
+
+Second hotspot: unique_terms() used a list membership test, which is quadratic in the number of distinct terms in a page. It's negligible on normal pages, but a single large generated page (100k tokens) took about 12 s on its own. If you have generated API reference pages, they'll hit this.
+
+Changes:
+- build() computes the path->slug map once per build and passes it to resolve_links(). The new slugs argument is optional, so other callers still work.
+- unique_terms() uses dict.fromkeys, which keeps first-seen order. That order matters because top_terms ties are broken by it and search.js shows them, so a set() would have changed the output.
+
+Verification:
+- On a deterministic 36-doc corpus with relative and ../ links, anchors, external and mailto links, and broken links, the new code produces byte-identical JSON and the same WARN lines as the old code.
+- A 1,200-page corpus now builds in about 1 s; the old code needed about 14 s for 300 pages and is quadratic. Four 100k-token pages build in about 0.5 s; the old code needed about 12 s per page.
+- Unit tests pass.
+
+Not verified: I haven't run it on the real 1,400-page docs tree or in CI.

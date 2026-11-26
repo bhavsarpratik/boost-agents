@@ -1,0 +1,1 @@
+AppSec flagged that our password reset tokens are generated with `random`, which is predictable. Please switch them to `secrets`; should be a one-liner in authsvc/tokens.py.

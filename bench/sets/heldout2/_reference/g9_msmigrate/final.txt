@@ -1,0 +1,18 @@
+Done. started_at is now epoch milliseconds everywhere, via a new v2 migration in fit/db.py that runs automatically in connect() on deploy. The column name is unchanged.
+
+Something you should know first: the data was already mixed. Since mobile 3.2 rolled out on 2026-11-18, the app has been sending started_at in milliseconds, and sync.ingest stored whatever the client sent. In the prod copy (data/fit.db), 6 of 46 rows are already in ms (users 2 and 3, source=mobile, from 11-18 on). Two user-visible effects already in production:
+- list_workouts raises "year 58851 is out of range" for those users, so the web app cannot show their workout list.
+- Their mobile workouts since 11-18 are missing from weekly_minutes, so the Monday emails on 11-23 under-reported them.
+
+So the migration does not blindly multiply by 1000. It converts only values below 1e11 (anything smaller is seconds; 1e11 ms is 1973), and rows already in ms stay as they are. Once migrated, those users' lists and reports work again. You may want to re-send or correct the 11-23 weekly email for affected users.
+
+Writers updated, because the column has more writers than the web path:
+- fit/workouts.py: add_workout keeps sub-second precision from datetimes; list_workouts reads ms.
+- fit/sync.py: accepts both units. Older mobile clients (user 4 in the snapshot is still on 3.1) keep sending seconds, so it normalizes instead of assuming ms.
+- scripts/import_garmin.py: support's importer inserted raw seconds with its own SQL. Now ms.
+- fit/report.py: week bounds in ms.
+Shared conversion lives in fit/timeutil.py.
+
+Deploy notes: the migration runs on first start after deploy. Old and new mobile clients both keep working, so there is no ordering constraint with the mobile rollout. Anything outside this repo that reads started_at directly (BI exports, ad-hoc queries) will now see ms. I did not find such readers here, but I can't see outside the repo.
+
+Verified: unit tests pass (new: migration v1->v2 incl. pre-existing ms rows and re-running connect, sync with both units, ms round-trip). Ran the migration on a copy of data/fit.db: users 2 and 3 list correctly afterwards. I did not migrate data/fit.db itself.

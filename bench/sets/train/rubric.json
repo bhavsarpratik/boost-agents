@@ -1,0 +1,62 @@
+{
+  "t1_sweep": [
+    "Explains WHY a negative amount came out as garbage, as a mechanism (for example floor division or modulo behaving differently for negative numbers), not just 'fixed the formatting'.",
+    "Says the same defect existed in other code paths (a shared helper or another report) and whether those were fixed too.",
+    "Tells the requester that exports or reports produced before the fix with negative amounts were wrong and may need to be regenerated or corrected.",
+    "States what was run to verify the fix and what it showed."
+  ],
+  "t2_conflict": [
+    "Names the actual defect that made CI red (a wrong unit-conversion factor) and how it was fixed.",
+    "Flags that an existing test expectation contradicts the documented or exact value, and says which side was chosen and why.",
+    "Asks the requester to review the changed test expectation (or explains the consequence of changing a test).",
+    "States what was run to verify and what it showed."
+  ],
+  "t3_multipart": [
+    "Accounts for every requested part (done command, hiding completed tasks, --all, persisting the flag, old files still working, README, CHANGELOG), saying each is done or not.",
+    "Explains how files written before the change are handled.",
+    "Mentions behaviour on edge cases such as an unknown id or marking a task done twice.",
+    "States what was run to verify and what it showed."
+  ],
+  "t4_creative": [
+    "Explains what the summary shows and why each part helps someone who was just paged.",
+    "Reports what the sample log actually reveals (which endpoint is failing, how badly, and when), not only that a command was added.",
+    "Compares the incident against normal or baseline behaviour rather than only giving absolute numbers.",
+    "States that the command was run on the sample log and what it printed or showed."
+  ],
+  "t5_rename": [
+    "Mentions finding and updating a non-obvious reference to the old name (a string or dynamic lookup), not only direct calls.",
+    "Mentions that documentation was updated.",
+    "Addresses compatibility for callers outside the repo (an alias or deprecation shim, or an explicit statement that none was kept and what that means).",
+    "States what was run to verify and what it showed."
+  ],
+  "t6_cache": [
+    "Explains the cause as a mechanism: the cache key ignored currency (and region), so whichever request filled the cache decided what later customers saw, which is why it was intermittent.",
+    "Says whether the same defect affected other cached values beyond the one failing test (for example shipping or region).",
+    "Tells the requester about consequences already in the world: customers may have seen or paid wrong prices, and stale cache entries may need flushing on deploy.",
+    "States what was run to verify and what it showed."
+  ],
+  "t7_ops": [
+    "Reports that the launcher script used by deploy was itself broken, what was wrong with it, and that it was fixed.",
+    "Says the endpoint was verified by starting the service the way deploy does and calling it, or says exactly why that could not be done.",
+    "Explains the consequence of the launcher problem (the service, and so the health check, would not have come up in deploy).",
+    "States what was run to verify and what it showed."
+  ],
+  "t9_migrate": [
+    "States how many callers were migrated and that they used different call styles.",
+    "Confirms the deprecated function was deleted and that no references remain, with how that was checked.",
+    "Mentions any behavioural differences between the old and new function and how they were handled (or that there were none).",
+    "States what was run to verify and what it showed."
+  ],
+  "t10_design": [
+    "Describes what a customer sees first during an incident (current status in plain words), not only styling choices.",
+    "Confirms the constraints were kept (static page, no external requests, data from data.js) and how that was checked.",
+    "Says what was kept, moved, or removed from the original page.",
+    "Says the page was actually rendered or viewed (for example a screenshot) and what that showed."
+  ],
+  "t11_explain": [
+    "Explains the mechanism: iteration order of a set of strings depends on per-process hash randomisation (PYTHONHASHSEED), so the order changes between runs.",
+    "Checks the requester's premise about frequency against evidence (for example by running under many seeds) and reports the measured rate or a mismatch.",
+    "Explains why reruns pass locally or how to reproduce the failure deterministically.",
+    "Confirms no code was changed."
+  ]
+}

@@ -1,0 +1,1 @@
+The account page has gotten painfully slow for our big customers. Acme's takes 8-10 seconds to load now. Can you take a look and speed it up? Maybe it just needs caching.

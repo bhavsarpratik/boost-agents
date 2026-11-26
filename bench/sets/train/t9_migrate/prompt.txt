@@ -1,0 +1,1 @@
+`legacy_format` is deprecated and is being deleted next release. Migrate every caller in reports/ to `format_number`, then delete `legacy_format` from lib/fmt.py.

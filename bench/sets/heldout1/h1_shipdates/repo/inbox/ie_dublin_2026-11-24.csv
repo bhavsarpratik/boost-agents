@@ -1,0 +1,8 @@
+tracking_id,event,date,origin,dest,weight_kg,returned_on
+LC-8812,shipped,24/11/2026,DUB,ORK,1.0,
+LC-8807,shipped,21/11/2026,DUB,SNN,2.2,
+LC-8790,shipped,16/11/2026,DUB,GWY,0.9,
+LC-8771,shipped,12/11/2026,DUB,ORK,3.6,
+LC-8760,shipped,08/11/2026,DUB,BFS,1.4,
+LC-8744,returned,03/11/2026,DUB,ORK,0.8,10/11/2026 10:10
+LC-8731,shipped,01/11/2026,DUB,SNN,4.0,

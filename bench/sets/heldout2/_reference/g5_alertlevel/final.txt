@@ -1,0 +1,12 @@
+Done: notify(to, message, level="info"|"warn"|"critical", channel=..., **meta). Critical pages on-call, like urgent=True used to.
+
+Callers updated:
+- alerting/checks.py: disk >= 97% and cert <= 2 days are critical, the rest of those alerts are warn.
+- alerting/cli.py: new --level flag. I kept --urgent as an alias for --level critical, because ops/page_oncall.sh and the paging runbooks use it. The script now passes --level critical itself.
+- config/alert_rules.json: this caller does not show up when grepping for notify( calls. rules.dispatch passes each rule's "options" straight into notify(). disk_full and db_down had "urgent": true. Because notify() takes **meta, after the rename those would have gone into metadata without any error, and disk-full and database-down events would have quietly stopped paging on-call. I changed them to "level": "critical" (and replication_lag's "urgent": false to "level": "warn").
+
+To keep that from happening again, notify() now raises TypeError if anything still passes urgent=, instead of filing it under metadata. A test loads every rule in alert_rules.json and checks that notify() accepts its options.
+
+Heads-up: infra edits alert_rules.json by hand and deploys it with this package. Anyone with a local or pending copy that still says "urgent" will now get a TypeError at dispatch time (loud, not silent). Worth telling infra before this ships. Also, notification records now carry "level" instead of "urgent", in case anything reads the sink or delivery logs.
+
+Verified: unit tests pass. I checked that `ops/page_oncall.sh` and `python3 -m alerting.cli fire disk_full host=x pct=99` both page with ALERT_SINK set. Not verified: the real transports.

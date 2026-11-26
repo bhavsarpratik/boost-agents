@@ -1,0 +1,1 @@
+Support keeps hearing that agents get kicked out of the helpdesk after half an hour. Can you bump the session timeout to 8 hours? Should just be ttl_minutes in config/app.ini.

@@ -1,0 +1,1 @@
+Replace the `urgent` boolean on `notify()` with a `level` argument ('info' | 'warn' | 'critical'), where urgent=True becomes 'critical'. Update the callers.

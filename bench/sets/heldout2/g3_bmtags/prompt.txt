@@ -1,0 +1,1 @@
+Can you add tags to bm? Something like `bm add <url> --tag work --tag reading`, and `bm list --tag work` to filter. People have been asking for it.

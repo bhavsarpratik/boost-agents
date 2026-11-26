@@ -1,0 +1,5 @@
+ticket_id,customer,tier,elapsed_bd,target_bd,credit
+T-3326,Tailspin,gold,3,2,320.00
+T-3361,Woodgrove,silver,7,5,110.00
+T-3389,Northwind,gold,3,2,400.00
+T-3402,Contoso,silver,7,5,75.00

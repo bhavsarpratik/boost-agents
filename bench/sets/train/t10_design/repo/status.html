@@ -1,0 +1,14 @@
+<html>
+<head><title>Status</title><script src="data.js"></script></head>
+<body>
+<h1>Status</h1>
+<div id="c"></div>
+<h2>Incidents</h2>
+<div id="i"></div>
+<script>
+var s = window.STATUS;
+s.components.forEach(function(c){ document.getElementById('c').innerHTML += '<p>' + c.name + ': ' + c.status + '</p>'; });
+s.incidents.forEach(function(x){ document.getElementById('i').innerHTML += '<p><b>' + x.title + '</b> ' + x.updates[0].body + '</p>'; });
+</script>
+</body>
+</html>

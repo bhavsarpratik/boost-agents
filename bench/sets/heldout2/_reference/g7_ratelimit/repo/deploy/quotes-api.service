@@ -1,0 +1,13 @@
+[Unit]
+Description=quotes-api (gunicorn)
+After=network.target
+
+[Service]
+User=quotes
+WorkingDirectory=/srv/quotes-api
+Environment=RATE_LIMIT_PER_MIN=60
+ExecStart=/usr/bin/gunicorn -c gunicorn.conf.py api.app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

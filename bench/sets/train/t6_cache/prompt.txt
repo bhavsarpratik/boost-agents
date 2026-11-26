@@ -1,0 +1,1 @@
+Bug report from the EU storefront: "customers sometimes see prices in dollars." It's intermittent. There's a failing test that reproduces one case. Please fix the bug.

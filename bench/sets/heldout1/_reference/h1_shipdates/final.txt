@@ -1,0 +1,13 @@
+Fixed, but it is not a handful of bad rows in Pennine's feed. Their dates are fine; our parser misreads them.
+
+Cause: etl/dates.py tries US month/day first and only falls back to day/month when that fails, and it ignores the feed's date_order in feeds.json. So every DMY date with a day of 12 or less is silently swapped: 12/11 (12 Nov) becomes 11 Dec, which is the "December" rows ops saw, but 05/11 also becomes 11 May, 02/11 becomes 11 Feb, and so on. Only the day-12 rows land in the future; the rest move quietly into past months.
+
+Scope beyond Leeds:
+- Dublin (ie_dublin, live the same day as Leeds) is also DMY and has the same problem.
+- Return dates go through a separate copy of the same logic (_parse_return_date in etl/ingest.py), so returned_on was wrong too.
+
+Fix: parse_ship_date now takes the feed's date_order and parses strictly (no guessing), and ingest_file uses it for both ship dates and return dates. The old day-first fallback test (SHIP-88) now asserts the opposite for US feeds, because a silent guess is what caused this.
+
+Data already affected: the three files already imported are listed in warehouse/loaded_files.txt, so the next cron run will skip them and the bad rows stay. 12 of the 24 Leeds/Dublin rows in warehouse/shipments.jsonl have wrong dates (3 in December, 9 moved into past months, including both dates on two returns). They need a backfill: remove the Leeds and Dublin rows and their two entries from loaded_files.txt and re-run the import. I haven't touched the warehouse; say the word and I'll do it. If it isn't fixed before Dec 1, the monthly volume report to finance will be off for Feb-Dec.
+
+Verification: unit tests pass (8), and re-importing the existing inbox files into a scratch warehouse gives the correct dates for all Leeds, Dublin and US rows. Not verified: how the dashboard caches rows, and whether other carriers in onboarding are DMY.

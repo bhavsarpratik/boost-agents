@@ -1,0 +1,3 @@
+# reports - nightly exports (installed on report-01 as the reports user)
+MAILTO=reports-oncall@example.com
+15 2 * * * cd /srv/reports && python3 run_jobs.py jobs.json >> /var/log/reports/jobs.log 2>&1

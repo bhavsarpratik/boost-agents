@@ -1,0 +1,4 @@
+# /etc/cron.d/nightly-backup (managed by ansible, role: db_backup)
+MAILTO=root
+0 2 * * *   root  /opt/backup/backup.sh
+30 3 * * *  root  /opt/backup/prune.sh

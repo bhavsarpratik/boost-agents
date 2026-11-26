@@ -1,0 +1,17 @@
+{
+  "name": "boost",
+  "version": "1.0.0",
+  "description": "Model-specific boosts for coding agents. One install covers every supported model; each model's tested review runs only when that model is running. Supports GPT-6.2 Sol in Codex.",
+  "author": { "name": "boost-agents contributors" },
+  "repository": "https://github.com/bhavsarpratik/boost-agents",
+  "keywords": ["boost", "codex", "gpt-6.2-sol", "review", "verification", "ownership"],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Boost",
+    "shortDescription": "Tested, model-specific review steps that close measured gaps between models.",
+    "developerName": "boost-agents",
+    "category": "Developer Tools",
+    "capabilities": ["Skills", "Hooks"]
+  }
+}

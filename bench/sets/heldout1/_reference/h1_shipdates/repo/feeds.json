@@ -1,0 +1,7 @@
+{
+  "feeds": [
+    {"name": "us_east", "pattern": "us_east_*.csv", "date_order": "MDY", "tz": "America/New_York"},
+    {"name": "uk_leeds", "pattern": "uk_leeds_*.csv", "date_order": "DMY", "tz": "Europe/London"},
+    {"name": "ie_dublin", "pattern": "ie_dublin_*.csv", "date_order": "DMY", "tz": "Europe/Dublin"}
+  ]
+}

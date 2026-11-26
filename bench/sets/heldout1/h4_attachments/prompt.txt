@@ -1,0 +1,1 @@
+Security reported that GET /files/../../config/settings.ini on the attachments service returns our config file. Please patch the path traversal today, it's internet-facing through the portal.

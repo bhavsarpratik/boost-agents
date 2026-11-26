@@ -1,0 +1,1 @@
+Customers open status.html during incidents. Right now it's ugly and confusing. Make it genuinely good. It must stay a static page with no external network requests; data comes from data.js.

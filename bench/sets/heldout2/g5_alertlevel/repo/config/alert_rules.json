@@ -1,0 +1,31 @@
+[
+  {
+    "event": "disk_full",
+    "to": "oncall-infra",
+    "message": "{host}: disk {pct}% full",
+    "options": {"channel": "slack", "urgent": true}
+  },
+  {
+    "event": "db_down",
+    "to": "oncall-data",
+    "message": "{host}: database unreachable",
+    "options": {"channel": "slack", "urgent": true, "runbook": "https://wiki.example.com/runbooks/db-down"}
+  },
+  {
+    "event": "replication_lag",
+    "to": "oncall-data",
+    "message": "{host}: replica {lag_s}s behind",
+    "options": {"channel": "slack", "urgent": false}
+  },
+  {
+    "event": "cert_expiring",
+    "to": "infra@example.com",
+    "message": "{host}: TLS cert expires in {days} days"
+  },
+  {
+    "event": "backup_slow",
+    "to": "#infra-alerts",
+    "message": "{host}: backup took {minutes} min",
+    "options": {"channel": "slack"}
+  }
+]

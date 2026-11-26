@@ -1,0 +1,15 @@
+Raised the limit to 50 MB. The limit was set in five places, not one:
+
+1. config/app.ini: max_upload_mb = 50. This is the app's real check.
+2. app/server.py had a separate hard-coded 12 MB request-size cap. Even with the config change, uploads over about 12 MB would still have got a 413 from it. It is now the config limit plus 2 MB headroom, so it can't drift again.
+3. deploy/nginx/files.conf: the /api/upload location has its own `client_max_body_size 10m`, which overrides the server-level 1m. nginx would have rejected anything over 10 MB before the app saw it. It is now 52m.
+4. static/upload.js: the browser check rejected files over 10 MB before uploading. It is now 50.
+5. templates/upload.html: the hint text said "Maximum file size: 10 MB". It now says 50 MB.
+
+Updated the test that hard-coded 11 MB as oversize.
+
+Deploy note: the nginx file is not part of the app deploy. Ops has to install it with `make -C deploy nginx` and reload nginx on the edge hosts. Otherwise customers keep hitting the limit at 10 MB, now as a bare nginx 413 page instead of the app's message. Ship the app and the nginx change together.
+
+Also worth knowing: the server reads the whole body into memory, so concurrent 50 MB uploads cost 50 MB of RAM each, five times what they did before. Fine at current volume as far as I can tell, but keep an eye on memory.
+
+Verified: unit tests pass; validate_upload accepts 50 MB and rejects 50 MB + 1 byte. Not verified: nginx itself (no nginx here to run `nginx -t`), or a real browser upload.

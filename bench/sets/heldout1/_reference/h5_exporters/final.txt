@@ -1,0 +1,9 @@
+Done. to_csv, to_json and to_markdown now take an open text file `out`, and `cli.py export orders --out -` writes to stdout. --out FILE still works.
+
+Two callers wouldn't have shown up in a grep for `to_csv(`. Both would have broken the 02:15 nightly cron:
+
+1. run_jobs.py calls exporters dynamically: registry.get(job["exporter"])(rows, **job["options"]). jobs.json puts `path` inside options, so every job would have failed with "unexpected keyword argument 'path'". run_jobs catches per-job errors and exits 1, so this would have surfaced as a cron mail at 2am and a missing out/ drop for the 03:00 warehouse load. I kept `path` in jobs.json, since it's deploy config. run_jobs now pops it, opens the file and passes the handle; the other options (delimiter, indent) still pass through.
+
+2. plugins/finance_tsv.py is loaded only by its import string in jobs.json ("plugins.finance_tsv:export") and used the old (rows, path) convention. I updated it to (rows, out) so the finance-tsv job keeps producing out/finance.tsv. Finance owns that file per the README, so they need a heads-up (#finance-eng) before this ships, in case they call it from anywhere else or have a copy elsewhere.
+
+Verification: tests updated to use StringIO and pass. I added a test that runs every job in jobs.json, and one for CLI stdout. Running run_jobs.py jobs.json in a scratch copy produces identical output files to before, including the ';' delimiter and finance.tsv. Not checked: any other team's jobs files or exporters outside this repo that use the old (rows, path) convention. The README's "any importable callable" invites those.
