@@ -5,6 +5,11 @@ Plugin releases. Each model's review has its own changelog with scores under
 approve the hook again, because Codex approves plugin hooks against the
 plugin's exact contents.
 
+## 1.0.1 (2026-11-26)
+
+- The skill now declares its display name, so the Codex app shows it as
+  "Boost" instead of "Boost: Boost".
+
 ## 1.0.0 (2026-11-26)
 
 - One plugin for all models, with a dispatcher hook that applies the review

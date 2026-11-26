@@ -23,6 +23,16 @@ facts per task). Held-out sets also have `README.md` and `_reference/`
 (reference fixes and replies). The runner makes `README.md`, `rubric.json` and
 `_reference/` unreadable while agents run.
 
+## Reproduce the published numbers
+
+The study's per-run scores are in `results/study-2026-11/`. No model calls
+needed:
+
+```sh
+python3 bench/bench.py report --csv bench/results/study-2026-11/heldout2.csv \
+  --baseline codex:gpt-6.2-sol --target claude:claude-opus-5-5
+```
+
 ## Requirements
 
 - `python3` 3.9 or later, `git`

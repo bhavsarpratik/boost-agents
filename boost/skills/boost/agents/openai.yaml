@@ -1,0 +1,4 @@
+interface:
+  display_name: "Boost"
+  short_description: "Finish like an owner: verify, sweep for side effects, report what changed"
+  default_prompt: "Use $boost to finish this task the way a careful owner would."

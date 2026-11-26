@@ -64,6 +64,15 @@ class RepoTests(unittest.TestCase):
                 if not link.startswith("http"):
                     self.assertTrue(os.path.exists(os.path.join(os.path.dirname(skills[0]), link)), link)
 
+    def test_skill_display_name_matches_plugin(self):
+        """The Codex app labels a plugin skill "<plugin>: <skill>" unless the skill declares the
+        same display name as the plugin, as OpenAI's own plugins do."""
+        for plugin in plugins():
+            shown = json.loads(read(os.path.join(plugin, ".codex-plugin", "plugin.json")))["interface"]["displayName"]
+            for yaml in glob.glob(os.path.join(plugin, "skills", "*", "agents", "openai.yaml")) or [None]:
+                self.assertIsNotNone(yaml, f"{plugin}: add skills/<skill>/agents/openai.yaml")
+                self.assertRegex(read(yaml), r'(?m)^  display_name: "%s"$' % re.escape(shown))
+
     def test_skill_keeps_state_outside_the_plugin(self):
         """Codex approves plugin hooks against the plugin's contents; the skill must not write inside it."""
         for plugin in plugins():

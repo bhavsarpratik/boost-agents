@@ -23,6 +23,28 @@ current boost and its scores live in
 - **What is left.** Premise correction: when a request names the wrong cause,
   the boosted model fixes the real cause but rarely says the request was wrong.
 
+## Key lessons
+
+1. **Correctness was already at parity.** Hidden code checks: GPT 0.91, Opus
+   0.90 on fresh tasks. The gap is in what the reply tells you.
+2. **GPT finds the problems but doesn't tell you.** It fixed hidden
+   dependencies (a config file that calls the changed function by name, a
+   second writer of the same data) as often as Opus, then reported only that
+   things work. Opus said what would have broken.
+3. **A review step at the moment of finishing works better than instructions.**
+   A Stop hook that gives the model one more turn beat the same guidance as a
+   skill, and beat an independent critic model.
+4. **Asking it to search harder did nothing; asking it to report what it
+   prevented did.** v3 added a sweep: +0.00. v4 asked for averted problems as
+   mechanisms: +0.06 [+0.02, +0.11] over v2.
+5. **Grade the code before blaming the reply.** Reply-only checks cannot tell
+   "didn't find it" from "didn't say it". Our first diagnosis was wrong for that
+   reason.
+6. **The remaining gap is premise correction.** When a request names the wrong
+   cause, the boosted model fixes the real one but rarely says so.
+7. **The review hook did nothing for Opus** (+0.00 with review v1), which
+   already does these steps. Boosts are model-specific for a reason.
+
 ## 1. Motivation
 
 Real-usage data from coding-agent sessions showed GPT-6.2 Sol in Codex
